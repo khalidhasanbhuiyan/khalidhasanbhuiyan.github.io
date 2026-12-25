@@ -54,16 +54,19 @@
   ::selection{background:var(--accent);color:#fff}
   .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
 
-  nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-family:var(--mono);font-weight:700;font-size:19px;color:var(--accent);border:1.5px solid var(--accent);border-radius:8px;padding:3px 9px}
-  .logo:hover{text-decoration:none;background:var(--accent-dim)}
-  nav ul{display:flex;gap:30px;list-style:none}
-  nav ul a{font-family:var(--mono);font-size:13px;color:var(--text)}
-  nav ul a span{color:var(--accent)}
-  nav ul a:hover{color:var(--accent);text-decoration:none}
-  @media(max-width:640px){nav ul{gap:16px}nav ul a{font-size:12px}}
-
+  nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);box-shadow:0 1px 12px rgba(16,35,63,.06)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:68px;padding-top:10px;padding-bottom:10px}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--text)}
+  .brand:hover{text-decoration:none}
+  .logo{font-family:var(--mono);font-weight:800;font-size:18px;color:#fff;background:linear-gradient(140deg,#102c52,#1d5fd6);border-radius:10px;padding:7px 13px;box-shadow:0 3px 10px rgba(29,95,214,.3)}
+  .brand .name{font-weight:800;font-size:16.5px;letter-spacing:-.01em;line-height:1.25}
+  .brand .name small{display:block;font-weight:600;font-size:11.5px;color:var(--faint);letter-spacing:.04em}
+  nav ul{display:flex;align-items:center;gap:6px;list-style:none;background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:5px}
+  nav ul a{display:inline-block;font-size:14px;font-weight:650;color:var(--muted);padding:8px 18px;border-radius:999px;transition:background .15s,color .15s}
+  nav ul a:hover{background:#fff;color:var(--accent);text-decoration:none;box-shadow:0 1px 5px rgba(16,35,63,.12)}
+  nav ul a.cta-nav{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(29,95,214,.3)}
+  nav ul a.cta-nav:hover{background:#174ea8;color:#fff}
+  @media(max-width:700px){nav .wrap{flex-direction:column;gap:10px}.brand .name small{display:none}nav ul a{padding:7px 13px;font-size:13px}}
   .hero{padding:96px 0 84px;background:linear-gradient(150deg,#0a1f3d 0%,#102c52 60%,#143a6b 100%);color:#fff}
   .hello{font-family:var(--mono);color:#8fc1ff;font-size:15px;margin-bottom:20px}
   h1{font-size:clamp(36px,6.4vw,62px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
@@ -144,12 +147,12 @@
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Home">K</a>
+    <a class="brand" href="#top"><span class="logo">K</span><span class="name">Khalid Hasan Bhuiyan<small>Management · MIS · AI</small></span></a>
     <ul>
-      <li><a href="#about"><span>01.</span> About</a></li>
-      <li><a href="#projects"><span>02.</span> Projects</a></li>
-      <li><a href="#skills"><span>03.</span> Skills</a></li>
-      <li><a href="#contact"><span>04.</span> Contact</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a class="cta-nav" href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
