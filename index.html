@@ -374,27 +374,39 @@
   </div>
 </footer>
 
-<!-- Profile visit tracking: country, time, duration. No cookies, no raw IP stored. -->
+<!-- Profile visit tracking v2: country, time, duration, link clicks. No cookies, no raw IP stored.
+     Owner exclude: open the site once with ?pt-exclude=1 on your own device; ?pt-exclude=0 turns it back on. -->
 <script>
 (function () {
-  var ENDPOINT = "https://profile-tracker.awsafahsan770.workers.dev/collect";
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get("pt-exclude") === "1") localStorage.setItem("pt-exclude", "1");
+    if (q.get("pt-exclude") === "0") localStorage.removeItem("pt-exclude");
+    if (localStorage.getItem("pt-exclude") === "1") return;
+  } catch (e) {}
+  var BASE = "https://profile-tracker.awsafahsan770.workers.dev";
   function rid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "id-" + Date.now() + "-" + Math.random().toString(36).slice(2); }
   var visitorId;
   try { visitorId = localStorage.getItem("pt-visitor") || rid(); localStorage.setItem("pt-visitor", visitorId); } catch (e) { visitorId = rid(); }
   var sessionId = rid();
   var visibleMs = 0, visibleSince = document.visibilityState === "visible" ? Date.now() : null;
   function durationSec() { return Math.round((visibleMs + (visibleSince ? Date.now() - visibleSince : 0)) / 1000); }
-  function send() {
-    var payload = JSON.stringify({ sessionId: sessionId, visitorId: visitorId, page: location.pathname, referrer: document.referrer || "", durationSec: durationSec() });
-    try {
-      fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain" }, body: payload, keepalive: true }).catch(function () {});
-    } catch (e) {}
+  function post(path, obj) {
+    var payload = JSON.stringify(obj);
+    try { fetch(BASE + path, { method: "POST", headers: { "Content-Type": "text/plain" }, body: payload, keepalive: true }).catch(function () {}); } catch (e) {}
   }
+  function send() { post("/collect", { sessionId: sessionId, visitorId: visitorId, page: location.pathname, referrer: document.referrer || "", durationSec: durationSec() }); }
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") visibleSince = Date.now();
     else { if (visibleSince) visibleMs += Date.now() - visibleSince; visibleSince = null; send(); }
   });
   window.addEventListener("pagehide", send);
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!a) return;
+    var label = (a.getAttribute("aria-label") || a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
+    post("/click", { sessionId: sessionId, visitorId: visitorId, label: label, href: a.href, page: location.pathname });
+  }, true);
   send();
   setInterval(function () { if (document.visibilityState === "visible") send(); }, 15000);
 })();
