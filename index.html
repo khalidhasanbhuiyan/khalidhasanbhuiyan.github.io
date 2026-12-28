@@ -117,6 +117,12 @@
   .facts li:last-child{border-bottom:none}
   .facts b{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
   .facts span{color:var(--text)}
+  .education{border:1px solid var(--border);border-radius:10px;background:var(--panel2);padding:24px}
+  .education .label{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .education .uni{font-weight:800;color:var(--text);font-size:17px;line-height:1.4}
+  .education .degree{color:var(--muted);margin-top:6px;font-size:15px}
+  .education .major{color:var(--muted);font-size:15px}
+  .education .small{color:var(--faint);font-size:13.5px;margin-top:12px}
 
    .project{box-shadow:0 1px 3px rgba(16,35,63,.06);display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--panel2);margin-bottom:26px;transition:border-color .2s,transform .2s}
   .project:hover{border-color:rgba(29,95,214,.5);transform:translateY(-2px)}
@@ -205,14 +211,13 @@
         <p>Alongside my studies I write daily on LinkedIn about business breakdowns, pricing, operations, MIS and practical AI skills. Writing in public keeps my learning honest: every post has to be checked, sourced and clear enough for a stranger to use.</p>
         <p>I also build free software that solves small, real problems, for students and for everyday users in Bangladesh and beyond. No accounts, no ads, no paywalls. If a tool is useful, it should be free to start using.</p>
       </div>
-      <ul class="facts">
-        <li><b>University</b><span>Independent University, Bangladesh (IUB)</span></li>
-        <li><b>Degree</b><span>BBA, undergraduate</span></li>
-        <li><b>Major</b><span>General Management</span></li>
-        <li><b>Minor</b><span>Management Information Systems (MIS)</span></li>
-        <li><b>Based in</b><span>Dhaka, Bangladesh</span></li>
-        <li><b>Languages</b><span>Bengali (native), English (professional)</span></li>
-      </ul>
+      <div class="education">
+        <p class="label">Education</p>
+        <p class="uni">Independent University, Bangladesh (IUB) — Dhaka</p>
+        <p class="degree">Bachelor of Business Administration (BBA)</p>
+        <p class="major">Major in General Management · Minor in Management Information Systems (MIS)</p>
+        <p class="small">Dhaka, Bangladesh · Bengali (native), English (professional)</p>
+      </div>
     </div>
   </div>
 </section>
