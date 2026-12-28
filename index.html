@@ -407,8 +407,20 @@
     var label = (a.getAttribute("aria-label") || a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
     post("/click", { sessionId: sessionId, visitorId: visitorId, label: label, href: a.href, page: location.pathname });
   }, true);
+  var lastActivity = Date.now();
+  ["mousemove", "keydown", "scroll", "touchstart", "click"].forEach(function (e) {
+    document.addEventListener(e, function () { lastActivity = Date.now(); }, { passive: true });
+  });
   send();
-  setInterval(function () { if (document.visibilityState === "visible") send(); }, 15000);
+  setInterval(function () {
+    if (document.visibilityState !== "visible") return;
+    if (Date.now() - lastActivity >= 300000) {
+      if (visibleSince) { visibleMs += Math.max(0, lastActivity + 300000 - visibleSince); visibleSince = null; }
+      return;
+    }
+    if (!visibleSince) visibleSince = Date.now();
+    send();
+  }, 15000);
 })();
 </script>
 </body>
