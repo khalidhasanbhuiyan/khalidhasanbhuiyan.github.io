@@ -387,8 +387,7 @@
   function send() {
     var payload = JSON.stringify({ sessionId: sessionId, visitorId: visitorId, page: location.pathname, referrer: document.referrer || "", durationSec: durationSec() });
     try {
-      if (navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, new Blob([payload], { type: "application/json" }));
-      else fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true });
+      fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain" }, body: payload, keepalive: true }).catch(function () {});
     } catch (e) {}
   }
   document.addEventListener("visibilitychange", function () {
