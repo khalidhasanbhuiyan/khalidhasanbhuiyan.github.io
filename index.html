@@ -374,5 +374,31 @@
   </div>
 </footer>
 
+<!-- Profile visit tracking: country, time, duration. No cookies, no raw IP stored. -->
+<script>
+(function () {
+  var ENDPOINT = "https://profile-tracker.awsafahsan770.workers.dev/collect";
+  function rid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "id-" + Date.now() + "-" + Math.random().toString(36).slice(2); }
+  var visitorId;
+  try { visitorId = localStorage.getItem("pt-visitor") || rid(); localStorage.setItem("pt-visitor", visitorId); } catch (e) { visitorId = rid(); }
+  var sessionId = rid();
+  var visibleMs = 0, visibleSince = document.visibilityState === "visible" ? Date.now() : null;
+  function durationSec() { return Math.round((visibleMs + (visibleSince ? Date.now() - visibleSince : 0)) / 1000); }
+  function send() {
+    var payload = JSON.stringify({ sessionId: sessionId, visitorId: visitorId, page: location.pathname, referrer: document.referrer || "", durationSec: durationSec() });
+    try {
+      if (navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, new Blob([payload], { type: "application/json" }));
+      else fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true });
+    } catch (e) {}
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") visibleSince = Date.now();
+    else { if (visibleSince) visibleMs += Date.now() - visibleSince; visibleSince = null; send(); }
+  });
+  window.addEventListener("pagehide", send);
+  send();
+  setInterval(function () { if (document.visibilityState === "visible") send(); }, 15000);
+})();
+</script>
 </body>
 </html>
